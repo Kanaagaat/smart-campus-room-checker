@@ -65,9 +65,15 @@ export function findViolations(
   if (start < end) {
     const duration = end - start;
     if (duration > MAX_DURATION) {
+      // Issue #1: keep the rule sentence and add an actionable hint
+      // (how much to shorten and the latest end time that would pass AC2).
+      const over = duration - MAX_DURATION;
+      const latestEnd = Math.min(start + MAX_DURATION, MINUTES_PER_DAY);
       violations.push({
         code: "duration_exceeded",
-        message: `Booking duration is ${duration} min — maximum allowed is ${MAX_DURATION} min.`,
+        message:
+          `Booking duration is ${duration} min — maximum allowed is ${MAX_DURATION} min. ` +
+          `Shorten it by ${over} min: choose an end time of ${minutesToLabel(latestEnd)} or earlier.`,
       });
     }
   }

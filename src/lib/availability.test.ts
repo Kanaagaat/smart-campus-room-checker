@@ -138,8 +138,22 @@ describe("checkAvailability - reasons and fixture integrity", () => {
     const r = checkAvailability(720, 841, NOW, STUDY_ROOM_C, fresh());
     expect(r).toEqual({
       decision: "unavailable",
-      reasons: ["Booking duration is 121 min — maximum allowed is 120 min."],
+      reasons: [
+        "Booking duration is 121 min — maximum allowed is 120 min. Shorten it by 1 min: choose an end time of 14:00 or earlier.",
+      ],
     });
+  });
+
+  it("Issue #1: the duration hint gives the over-limit minutes and the latest allowed end (21:00-23:59)", () => {
+    const r = checkAvailability(1260, 1439, NOW, STUDY_ROOM_C, fresh());
+    expect(r.decision).toBe("unavailable");
+    expect(r.reasons).toEqual([
+      "Booking duration is 179 min — maximum allowed is 120 min. Shorten it by 59 min: choose an end time of 23:00 or earlier.",
+    ]);
+  });
+
+  it("Issue #1: the suggested end time passes AC2 (12:00-14:00 is available)", () => {
+    expect(checkAvailability(720, 840, NOW, STUDY_ROOM_C, fresh()).decision).toBe("available");
   });
 
   it("AC3 blocked room: returns the blocked reason naming the room (Computer Lab, 11:00-12:00)", () => {
