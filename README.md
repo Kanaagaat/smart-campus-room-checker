@@ -39,13 +39,14 @@ Test files:
 
 - `src/lib/availability.test.ts` - 34 tests for the booking rules (AC1-AC5, including 120 vs 121 minutes, the duration hint from Issue #1 and touching vs overlapping intervals) and for the typed rule failures (findViolations, toCheckResult).
 - `src/lib/roomFilters.test.ts` - 7 tests for the room filters (F1 exact vs insufficient capacity, F2 all equipment, F3, F4 empty result, no mutation).
-- `src/lib/explain.test.ts` - 47 tests for the explanation feature (prompt, input and output validation, reason codes, fallback, timeout with fake timers).
+- `src/lib/explain.test.ts` - 52 tests for the explanation feature (prompt, input and output validation, reason codes, fallback, timeout with fake timers).
 - `src/lib/freeSlots.test.ts` - 11 tests for the free slots (examples, blocked room, short gaps, a slot after an off-quarter booking end, no mutation, and a consistency check that every suggested request is Available by `checkAvailability`).
-- `src/lib/duration.regression.test.ts` - 7 regression tests for Issue #2 (0, 120 and 121 minutes, overlap, touching intervals, blocked room, booking data unchanged).
+- `src/lib/duration.regression.test.ts` - 10 regression tests for Issue #2 (0, 120 and 121 minutes, overlap, touching intervals, blocked room, booking data unchanged).
 - `src/App.test.tsx` - 16 UI integration tests in jsdom with Testing Library (F1-F5, the duration hint in the result banner, 4 for the free slots, fixtures never mutated, confirmed status unchanged after Explain, room switch while waiting, selection follows the shown room).
+- `src/components/Timeline.test.tsx` - 10 tests for the schedule table, booking order, empty rooms, candidate rows and timeline labels.
 - `src/lib/contract.test.ts` - 13 tests that run the shared test vectors from `src/lib/contract.vectors.ts` (the same cases used for the low-code comparison in Practice 12).
 
-Total: 135 tests.
+Total: 153 tests.
 
 The `ci` GitHub Actions workflow runs `npm ci`, the tests, typecheck, lint and build on every pull request into `main`.
 

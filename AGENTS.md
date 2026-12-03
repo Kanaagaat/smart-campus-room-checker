@@ -16,7 +16,7 @@ The deterministic checker decides. Everything else only shows or explains its re
 - src/types.ts - Room, Equipment, Booking, CheckResult, Violation, ViolationCode
 - src/App.tsx - state and wiring; the result is derived from state; the stored selection follows the shown room
 - src/components/ - RoomFilters, RoomList, RoomCard, BookingForm, Timeline, ResultBanner (confirmed status), FreeSlots (suggestions that fill the form), ExplainPanel (generated text, always labelled "not a confirmed decision")
-- Tests (135): availability.test.ts 34, roomFilters.test.ts 7, explain.test.ts 47, App.test.tsx 16, contract.test.ts 13 (shared vectors in contract.vectors.ts), freeSlots.test.ts 11, duration.regression.test.ts 7
+- Tests (153): availability.test.ts 34, roomFilters.test.ts 7, explain.test.ts 52, App.test.tsx 16, contract.test.ts 13 (shared vectors in contract.vectors.ts), freeSlots.test.ts 11, duration.regression.test.ts 10, Timeline.test.tsx 10
 
 ## Commands
 - Setup: npm install (Node 18 or newer; tested on Node 24)
