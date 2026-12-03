@@ -10,12 +10,13 @@ The deterministic checker decides. Everything else only shows or explains its re
 - src/lib/availability.ts - booking rules: findViolations (typed rule failures), toCheckResult, checkAvailability (same output as before), isValidInterval, getRoomBookings (AC1-AC4)
 - src/lib/time.ts - MINUTES_PER_DAY, minutesToLabel, labelToMinutes
 - src/lib/roomFilters.ts - filterRooms (capacity and equipment)
+- src/lib/freeSlots.ts - findFreeSlots and suggestedRequest: free intervals of a room after the current time (display only; every suggestion must be Available by checkAvailability)
 - src/lib/explain.ts - explanation feature: prompt builder, input and output validation, mock adapter, 3000 ms timeout, deterministic fallback, primaryReasonCode (from the typed violations, not from message text)
 - src/data/campus.ts - fictional rooms and bookings (fixtures, never mutated)
 - src/types.ts - Room, Equipment, Booking, CheckResult, Violation, ViolationCode
 - src/App.tsx - state and wiring; the result is derived from state; the stored selection follows the shown room
-- src/components/ - RoomFilters, RoomList, RoomCard, BookingForm, Timeline, ResultBanner (confirmed status), ExplainPanel (generated text, always labelled "not a confirmed decision")
-- Tests (113): availability.test.ts 34, roomFilters.test.ts 7, explain.test.ts 47, App.test.tsx 12, contract.test.ts 13 (shared vectors in contract.vectors.ts)
+- src/components/ - RoomFilters, RoomList, RoomCard, BookingForm, Timeline, ResultBanner (confirmed status), FreeSlots (suggestions that fill the form), ExplainPanel (generated text, always labelled "not a confirmed decision")
+- Tests (135): availability.test.ts 34, roomFilters.test.ts 7, explain.test.ts 47, App.test.tsx 16, contract.test.ts 13 (shared vectors in contract.vectors.ts), freeSlots.test.ts 11, duration.regression.test.ts 7
 
 ## Commands
 - Setup: npm install (Node 18 or newer; tested on Node 24)
