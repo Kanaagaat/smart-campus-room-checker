@@ -195,7 +195,15 @@ export function buildFallbackExplanation(input: ExplainInput): string {
   const { roomLabel, startLabel, endLabel, isAvailable, reasonCode } = input;
   if (isAvailable)
     return `${roomLabel} is available from ${startLabel} to ${endLabel} according to the room checker.`;
-  return `${roomLabel} is unavailable from ${startLabel} to ${endLabel}. Reason: ${reasonCode}.`;
+  const reasons: Record<ReasonCode, string> = {
+    overlap: "The requested time overlaps an existing booking.",
+    blocked: "This room is currently blocked.",
+    past_time: "The start time must be after the current time.",
+    duration_exceeded: "The request is longer than the 120-minute limit.",
+    invalid_time: "The start and end times do not form a valid interval.",
+    available: "The room checker could not accept this request.",
+  };
+  return `${roomLabel} is unavailable from ${startLabel} to ${endLabel}. ${reasons[reasonCode]}`;
 }
 
 /**
