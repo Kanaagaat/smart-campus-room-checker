@@ -156,6 +156,11 @@ export default function App() {
                   candidateEnd={candidateEnd}
                 />
 
+                <ResultBanner result={result} />
+
+                <ExplainPanel input={explainInput} />
+
+                {/* Below the result on purpose: the banner must stay visible right after Check (review on PR #7). */}
                 <FreeSlots
                   room={selectedRoom}
                   bookings={roomBookings}
@@ -166,10 +171,6 @@ export default function App() {
                     setChecked(false);
                   }}
                 />
-
-                <ResultBanner result={result} />
-
-                <ExplainPanel input={explainInput} />
 
                 <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 shadow-sm">
                   <p>

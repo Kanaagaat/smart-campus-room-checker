@@ -48,6 +48,14 @@ describe("findFreeSlots (Issue #6)", () => {
     expect(firstStartAfter(555)).toBe(570);
   });
 
+  it("a slot after a booking starts exactly at its end, even off the quarter hour (AC4)", () => {
+    const data: Booking[] = [{ id: "x1", roomId: "C310", start: 600, end: 607, bookedBy: "Test A" }];
+    const slots = findFreeSlots(room("C310"), data, NOW);
+    expect(labels(slots)).toEqual(["09:15-10:00", "10:07-23:59"]);
+    const req = suggestedRequest(slots[1]);
+    expect(checkAvailability(req.start, req.end, NOW, room("C310"), data).decision).toBe("available");
+  });
+
   it("does not mutate the bookings passed in", () => {
     const data = getRoomBookings(fresh(), "C310").reverse();
     const before = structuredClone(data);

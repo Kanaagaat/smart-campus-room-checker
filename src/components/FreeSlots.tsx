@@ -34,7 +34,8 @@ export default function FreeSlots({ room, bookings, currentTime, onPick }: Props
         <CalendarClock className="h-4 w-4" /> Free slots today
       </h4>
       <p className="mb-3 text-xs text-slate-500">
-        Suggestions from {minutesToLabel(currentTime)} on. Press Check Availability to confirm.
+        Suggestions from {minutesToLabel(currentTime)} on. Fill puts up to 2 h of a slot into the form;
+        press Check Availability to confirm.
       </p>
 
       {room.blocked ? (
@@ -60,7 +61,7 @@ export default function FreeSlots({ room, bookings, currentTime, onPick }: Props
                   onClick={() => onPick(from, to)}
                   className="rounded-lg border border-sky-200 bg-sky-50 px-3 py-1 text-xs font-medium text-sky-700 transition hover:bg-sky-100 focus:outline-none focus:ring-2 focus:ring-sky-400"
                 >
-                  Use {from}–{to}
+                  Fill {from}–{to}
                 </button>
               </li>
             );

@@ -13,7 +13,11 @@ export interface FreeSlot {
   end: number; // minutes from midnight
 }
 
-/** First quarter hour strictly after the current time (AC1: the start must be after "now"). */
+/**
+ * First quarter hour strictly after the current time (AC1: the start must be after "now").
+ * Only this first start is rounded. A slot after a booking starts exactly at the booking's end,
+ * even off the quarter hour (10:07), because touching is allowed (AC4) and no minutes are lost.
+ */
 export function firstStartAfter(currentTime: number): number {
   return (Math.floor(currentTime / SLOT_STEP) + 1) * SLOT_STEP;
 }

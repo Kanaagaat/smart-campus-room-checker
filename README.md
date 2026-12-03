@@ -69,7 +69,7 @@ src/
   components/RoomCard.tsx      one room
   components/BookingForm.tsx   start/end time (TimeField), current time, buttons
   components/Timeline.tsx      bookings of the selected room
-  components/FreeSlots.tsx     free slots today with Use buttons that fill the form
+  components/FreeSlots.tsx     free slots today with Fill buttons that fill the form (below the result)
   components/ResultBanner.tsx  Available / Unavailable and reasons (the confirmed status)
   components/ExplainPanel.tsx  Explain availability button and the labelled generated text
   App.tsx                   state and wiring; the result is derived from state
