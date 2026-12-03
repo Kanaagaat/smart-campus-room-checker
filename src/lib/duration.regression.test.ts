@@ -29,7 +29,7 @@ describe("duration regression - Issue #2", () => {
     const data = structuredClone(bookings);
     const result = checkAvailability(720, 720, NOW, STUDY_ROOM_C, data);
     expect(result.decision).toBe("unavailable");
-    expect(codes(720, 720, STUDY_ROOM_C, data)).toContain("invalid_time");
+    expect(codes(720, 720, STUDY_ROOM_C, data)).toEqual(["invalid_time"]);
   });
 
   it("duration 120 (12:00-14:00) is available, no violations (AC2 upper bound)", () => {
@@ -61,6 +61,20 @@ describe("duration regression - Issue #2", () => {
     expect(findViolations(660, 720, NOW, STUDY_ROOM_C, data)).toEqual([]);
   });
 
+  it("overlap with the second booking (15:30-16:30 vs 15:00-16:00) is unavailable with overlap (AC4)", () => {
+    const data = structuredClone(bookings);
+    const result = checkAvailability(930, 990, NOW, STUDY_ROOM_C, data);
+    expect(result.decision).toBe("unavailable");
+    expect(codes(930, 990, STUDY_ROOM_C, data)).toEqual(["overlap"]);
+  });
+
+  it("adjacent on the other side (09:30-10:00 ends where 10:00-11:00 starts) is available (AC4)", () => {
+    const data = structuredClone(bookings);
+    const result = checkAvailability(570, 600, NOW, STUDY_ROOM_C, data);
+    expect(result.decision).toBe("available");
+    expect(findViolations(570, 600, NOW, STUDY_ROOM_C, data)).toEqual([]);
+  });
+
   it("blocked room (B204, 12:00-13:00) is unavailable with only blocked (AC3)", () => {
     const data = structuredClone(bookings);
     const result = checkAvailability(720, 780, NOW, COMPUTER_LAB, data);
@@ -78,8 +92,19 @@ describe("duration regression - Issue #2", () => {
     checkAvailability(630, 690, NOW, STUDY_ROOM_C, data);
     checkAvailability(660, 720, NOW, STUDY_ROOM_C, data);
     checkAvailability(720, 780, NOW, COMPUTER_LAB, data);
+    checkAvailability(930, 990, NOW, STUDY_ROOM_C, data);
+    checkAvailability(570, 600, NOW, STUDY_ROOM_C, data);
 
     expect(data).toEqual(before);
+  });
+
+  it("the shared bookings fixture is unchanged after checks run on it directly (AC5 no mutation)", () => {
+    const before = structuredClone(bookings);
+
+    checkAvailability(630, 690, NOW, STUDY_ROOM_C, bookings);
+    checkAvailability(930, 990, NOW, STUDY_ROOM_C, bookings);
+    findViolations(720, 841, NOW, STUDY_ROOM_C, bookings);
+
     expect(bookings).toEqual(before);
   });
 });
