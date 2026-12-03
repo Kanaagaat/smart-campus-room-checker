@@ -1,0 +1,2 @@
+after	1280px	card=true	slots=09:15–10:00 (45 min free) Use 09:15–10:00 | 11:00–15:00 (4 h free) Use 11:00–13:00 | 16:00–23:59 (7 h 59 min free) Use 16:00–18:00	after Use 11:00–13:00 form=11:00-13:00	Check=Available	horizontalOverflow=0px	minFont=12px	pageerrors=0
+after	390px	card=true	slots=09:15–10:00 (45 min free) Use 09:15–10:00 | 11:00–15:00 (4 h free) Use 11:00–13:00 | 16:00–23:59 (7 h 59 min free) Use 16:00–18:00	after Use 11:00–13:00 form=11:00-13:00	Check=Available	horizontalOverflow=0px	minFont=12px	pageerrors=0

@@ -1,0 +1,2 @@
+before	1280px	card=false	slots=-	after Use 11:00–13:00 form=-	Check=Unavailable	horizontalOverflow=0px	minFont=-px	pageerrors=0
+before	390px	card=false	slots=-	after Use 11:00–13:00 form=-	Check=Unavailable	horizontalOverflow=0px	minFont=-px	pageerrors=0
