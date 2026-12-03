@@ -40,8 +40,9 @@ function labelStep(hours: number, maxLabels: number): number {
 /** Whether the label for hour `offset` is shown with `step`: every step, plus always the last hour. */
 function showsLabel(offset: number, hours: number, step: number): boolean {
   if (offset === hours) return true;
-  // Skip a step label that would sit too close to the last one.
-  return offset % step === 0 && hours - offset >= Math.max(1, step - 1);
+  // Skip a step label that is less than one full step before the last label,
+  // otherwise the two would overlap or touch (e.g. 22:00 and 23:00 for 06:00–23:00).
+  return offset % step === 0 && hours - offset >= step;
 }
 
 export default function Timeline({ bookings, candidateStart, candidateEnd }: Props) {
@@ -86,7 +87,7 @@ export default function Timeline({ bookings, candidateStart, candidateEnd }: Pro
   // Tick labels: as many as fit. The card is full width below `lg` (room for every hour)
   // and half width from `lg` (every few hours). CSS only, no measuring in JS.
   const phoneStep = labelStep(hours, 6);
-  const tabletStep = labelStep(hours, 16);
+  const tabletStep = labelStep(hours, 15);
   const desktopStep = labelStep(hours, 8);
   const ticks = Array.from({ length: hours + 1 }, (_, i) => i);
   const tickClass = (i: number) =>
@@ -188,29 +189,29 @@ export default function Timeline({ bookings, candidateStart, candidateEnd }: Pro
           </tr>
         </thead>
         <tbody>
-          {rows.length === 0 ? (
-            <tr>
-              <td colSpan={2} className="py-2 text-slate-500">
+          {/* The empty state depends on the room's bookings only, so it stays next to a request. */}
+          {bookings.length === 0 && (
+            <tr className="border-b border-slate-100">
+              <td colSpan={2} className="py-1 pl-1 text-slate-500">
                 No bookings today
               </td>
             </tr>
-          ) : (
-            rows.map((r) => (
-              <tr
-                key={r.key}
-                className={
-                  r.isCandidate
-                    ? "border-b border-slate-100 bg-sky-100 font-semibold text-sky-900"
-                    : "border-b border-slate-100 text-slate-700"
-                }
-              >
-                <td className="whitespace-nowrap py-1 pl-1 pr-3 tabular-nums">
-                  {rangeLabel(r.start, r.end)}
-                </td>
-                <td className="break-words py-1 pr-1">{r.label}</td>
-              </tr>
-            ))
           )}
+          {rows.map((r) => (
+            <tr
+              key={r.key}
+              className={
+                r.isCandidate
+                  ? "border-b border-slate-100 bg-sky-100 font-semibold text-sky-900"
+                  : "border-b border-slate-100 text-slate-700"
+              }
+            >
+              <td className="whitespace-nowrap py-1 pl-1 pr-3 tabular-nums">
+                {rangeLabel(r.start, r.end)}
+              </td>
+              <td className="break-words py-1 pr-1">{r.label}</td>
+            </tr>
+          ))}
         </tbody>
       </table>
     </div>
