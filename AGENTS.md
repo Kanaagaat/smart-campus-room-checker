@@ -10,12 +10,13 @@ The deterministic checker decides. Everything else only shows or explains its re
 - src/lib/availability.ts - booking rules: findViolations (typed rule failures), toCheckResult, checkAvailability (same output as before), isValidInterval, getRoomBookings (AC1-AC4)
 - src/lib/time.ts - MINUTES_PER_DAY, minutesToLabel, labelToMinutes
 - src/lib/roomFilters.ts - filterRooms (capacity and equipment)
+- src/lib/freeSlots.ts - findFreeSlots and suggestedRequest: free intervals of a room after the current time (display only; every suggestion must be Available by checkAvailability)
 - src/lib/explain.ts - explanation feature: prompt builder, input and output validation, mock adapter, 3000 ms timeout, deterministic fallback, primaryReasonCode (from the typed violations, not from message text)
 - src/data/campus.ts - fictional rooms and bookings (fixtures, never mutated)
 - src/types.ts - Room, Equipment, Booking, CheckResult, Violation, ViolationCode
 - src/App.tsx - state and wiring; the result is derived from state; the stored selection follows the shown room
-- src/components/ - RoomFilters, RoomList, RoomCard, BookingForm, Timeline, ResultBanner (confirmed status), ExplainPanel (generated text, always labelled "not a confirmed decision")
-- Tests (108): availability.test.ts 30, roomFilters.test.ts 7, explain.test.ts 47, App.test.tsx 11, contract.test.ts 13 (shared vectors in contract.vectors.ts)
+- src/components/ - RoomFilters, RoomList, RoomCard, BookingForm, Timeline, ResultBanner (confirmed status), FreeSlots (suggestions that fill the form), ExplainPanel (generated text, always labelled "not a confirmed decision")
+- Tests (135): availability.test.ts 34, roomFilters.test.ts 7, explain.test.ts 47, App.test.tsx 16, contract.test.ts 13 (shared vectors in contract.vectors.ts), freeSlots.test.ts 11, duration.regression.test.ts 7
 
 ## Commands
 - Setup: npm install (Node 18 or newer; tested on Node 24)
@@ -27,7 +28,7 @@ The deterministic checker decides. Everything else only shows or explains its re
 - AC2 reject durations longer than 120 minutes (exactly 120 is allowed).
 - AC3 reject a blocked room.
 - AC4 reject overlaps; bookings that only touch at endpoints are allowed.
-- AC5 return Available / Unavailable without changing booking data; keep the existing messages.
+- AC5 return Available / Unavailable without changing booking data; keep the existing messages. Since Issue #1 the duration message is "Booking duration is N min — maximum allowed is 120 min." followed, for an interval inside 00:00-24:00, by "Shorten it by X min: choose an end time of HH:MM or earlier." Keep both parts.
 - AC6 clear UI feedback on desktop and mobile.
 - F1 capacity >= attendees; F2 the room has ALL selected equipment; F3 a blocked room is never available; F4 clear empty state when no room matches; F5 changing the selected room refreshes the result.
 - E1 the explanation never changes the confirmed status. E2 it agrees with the status and mentions no time other than start and end. E3 empty, malformed or too long input is rejected. E4 timeout, error, missing key or invalid output shows the deterministic fallback. E5 generated text is labelled as not confirmed.
