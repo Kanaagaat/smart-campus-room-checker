@@ -398,4 +398,18 @@ describe("buildFallbackExplanation", () => {
     );
     expect(validateExplainOutput({ explanation: text }, false).valid).toBe(true);
   });
+
+  it.each([
+    ["overlap", "10:30", "11:30", "The requested time overlaps an existing booking."],
+    ["blocked", "12:00", "13:00", "This room is currently blocked."],
+    ["past_time", "08:00", "09:00", "The start time must be after the current time."],
+    ["duration_exceeded", "12:00", "14:01", "The request is longer than the 120-minute limit."],
+    ["invalid_time", "13:00", "12:00", "The start and end times do not form a valid interval."],
+  ] as const)("explains %s in plain language", (reasonCode, startLabel, endLabel, reason) => {
+    const text = buildFallbackExplanation(baseInput({ reasonCode, startLabel, endLabel }));
+    expect(text).toContain(`Study Room C is unavailable from ${startLabel} to ${endLabel}.`);
+    expect(text).toContain(reason);
+    expect(text).not.toContain("_");
+    expect(validateExplainOutput({ explanation: text }, false, [startLabel, endLabel]).valid).toBe(true);
+  });
 });
