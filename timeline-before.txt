@@ -1,0 +1,2 @@
+before	1280px	card=519px	bars=20px "Study Group J", 20px "Book Club", 41px "Your slot"	minFont=10px	truncated=["Study Group J","Book Club","Your slot"]	clippedAtEdge=[]	table=false
+before	390px	card=358px	bars=14px "Study Group J", 14px "Book Club", 27px "Your slot"	minFont=10px	truncated=["Study Group J","Book Club","Your slot"]	clippedAtEdge=[]	table=false
