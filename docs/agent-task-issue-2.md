@@ -18,22 +18,24 @@ Check decisions with `checkAvailability` and rule codes with `findViolations`. G
 
 ## 2. Inputs
 
-The task owner provides a checkout of the [team repository](https://github.com/Kanaagaat/smart-campus-room-checker) at the current `main`, the text of Issue #2, [AGENTS.md](../AGENTS.md) and [CONTRIBUTING.md](../CONTRIBUTING.md).
+Alihansagat, the owner of Issue #2, approves the proposed diff and any push. Kanaagaat reviews the resulting PR. The task owner provides a checkout of the [team repository](https://github.com/Kanaagaat/smart-campus-room-checker) at the current `main`, the text of Issue #2, [AGENTS.md](../AGENTS.md) and [CONTRIBUTING.md](../CONTRIBUTING.md).
 
 ## 3. Allowed files
 
-Create only `src/lib/duration.regression.test.ts`. Treat every other tracked file as read-only. Show the complete proposed diff and wait for the task owner's approval before applying it. Compare the file with that diff after applying it.
+Create only `src/lib/duration.regression.test.ts`. Treat every other tracked file as read-only. Draft the file in the sandbox's temporary directory. Show its complete diff and wait for the task owner's approval before applying it to the checkout. After applying it, compare the staged diff with the approved proposal before committing.
 
 ## 4. Allowed commands
 
 - `git switch -c test/duration-121-regression`
+- Read-only inspection: `git status --short`, `git diff`, and `git log -1`.
+- Before applying: `git diff --no-index -- /dev/null /tmp/duration.regression.test.ts` to show the full draft (exit 1 means it has changes). After staging: `git diff --staged -- src/lib/duration.regression.test.ts` to verify and capture the final diff.
 - `npm ci`, `npx vitest run`, `npm run typecheck`, `npm run lint`, `npm run build`
-- `git add -- src/lib/duration.regression.test.ts` and `git commit -m "Add duration boundary regression tests (#2)"`
+- `git add -- src/lib/duration.regression.test.ts` and `git commit -m "Add regression tests for the 120-minute boundary (#2)"`
 - `git push -u origin test/duration-121-regression`, only through the approved handoff after the owner authorizes the push
 
 ## 5. Runtime and sandbox boundaries
 
-Use an isolated Node.js 22 container, a fresh feature branch and a 20-minute execution limit. Mount no secrets and give the container no access to other repositories. During execution, allow network access only to the npm registry for `npm ci`. A separate, owner-authorized GitHub handoff may publish this branch and open its PR in the team repository. If that integration is unavailable, return the PR description for the owner to open.
+Use an isolated Node.js 22 container, a fresh feature branch and a 20-minute execution limit. Mount no secrets and give the container no access to other repositories. During execution, allow network access only to the npm registry for `npm ci`. A separate, owner-authorized GitHub handoff may publish this branch and open its PR in the team repository. If that integration is unavailable, return the PR description for the owner to open. At the 20-minute limit, stop without pushing, return the partial logs and list the checks that did not finish or run.
 
 ## 6. Forbidden actions
 
@@ -41,11 +43,11 @@ Do not read or request secrets, tokens, or `.env` files. Do not access real pers
 
 ## 7. Required output
 
-Return the branch name, complete diff, full logs from all checks, and a PR or ready-to-use PR description linking Issue #2. State the problem, changed file, test evidence, risks and anything the agent could not complete.
+Return the branch name, complete diff, full logs from all checks, and a PR or ready-to-use PR description linking Issue #2. State the problem, changed file, test evidence, risks and anything the agent could not complete. For the mutation check, name the test that should fail and give the reviewer the exact change to try: in a disposable checkout, change `duration > MAX_DURATION` to `duration > MAX_DURATION + 1` and run `npx vitest run src/lib/duration.regression.test.ts`. Mark that check as pending human verification; the agent cannot edit booking logic.
 
 ## 8. Human approval
 
-A teammate reviews the PR, verifies in a disposable checkout that the tests fail when the 120-minute rule is broken, and leaves at least two substantive review comments before recording Approve or Request changes. A human merges only after one teammate has approved and `ci` is green.
+Kanaagaat reviews the PR, runs the mutation check from §7 in a disposable checkout, and leaves at least two substantive review comments before recording Approve or Request changes. A human merges only after one teammate has approved and `ci` is green.
 
 ## 9. Rollback
 
