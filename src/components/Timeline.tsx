@@ -104,7 +104,7 @@ export default function Timeline({ bookings, candidateStart, candidateEnd }: Pro
 
       {/* Visual bar. The table below carries the same information for screen readers. */}
       <div className="px-3" aria-hidden="true">
-        <div className="relative h-12 overflow-hidden rounded-lg bg-white ring-1 ring-slate-200">
+        <div className="relative h-8 overflow-hidden rounded-lg bg-white ring-1 ring-slate-200">
           {/* Hour grid lines */}
           {ticks.slice(1, -1).map((i) => (
             <div
@@ -161,7 +161,7 @@ export default function Timeline({ bookings, candidateStart, candidateEnd }: Pro
       </div>
 
       {/* Legend */}
-      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500" aria-hidden="true">
+      <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-slate-500" aria-hidden="true">
         <span className="inline-flex items-center gap-1.5">
           <span className="h-3 w-3 rounded bg-slate-300" /> Existing booking
         </span>
@@ -173,16 +173,16 @@ export default function Timeline({ bookings, candidateStart, candidateEnd }: Pro
       </div>
 
       {/* Readable list of the day: full times and names, no hover needed. */}
-      <table className="mt-4 w-full border-collapse text-left text-sm">
-        <caption className="mb-2 text-left text-xs font-medium text-slate-500">
+      <table className="mt-3 w-full border-collapse text-left text-sm">
+        <caption className="sr-only">
           Bookings for the selected room
         </caption>
         <thead>
           <tr className="border-b border-slate-200 text-xs uppercase tracking-wide text-slate-500">
-            <th scope="col" className="w-32 py-1.5 pl-1 pr-3 font-semibold">
+            <th scope="col" className="w-32 py-1 pl-1 pr-3 font-semibold">
               Time
             </th>
-            <th scope="col" className="py-1.5 font-semibold">
+            <th scope="col" className="py-1 font-semibold">
               Booked by
             </th>
           </tr>
@@ -204,10 +204,10 @@ export default function Timeline({ bookings, candidateStart, candidateEnd }: Pro
                     : "border-b border-slate-100 text-slate-700"
                 }
               >
-                <td className="whitespace-nowrap py-1.5 pl-1 pr-3 tabular-nums">
+                <td className="whitespace-nowrap py-1 pl-1 pr-3 tabular-nums">
                   {rangeLabel(r.start, r.end)}
                 </td>
-                <td className="break-words py-1.5 pr-1">{r.label}</td>
+                <td className="break-words py-1 pr-1">{r.label}</td>
               </tr>
             ))
           )}
