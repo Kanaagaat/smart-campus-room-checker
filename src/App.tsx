@@ -9,6 +9,7 @@ import RoomFilters from "./components/RoomFilters";
 import RoomList from "./components/RoomList";
 import BookingForm from "./components/BookingForm";
 import Timeline from "./components/Timeline";
+import FreeSlots from "./components/FreeSlots";
 import ResultBanner from "./components/ResultBanner";
 import ExplainPanel from "./components/ExplainPanel";
 import { primaryReasonCode, type ExplainInput } from "./lib/explain";
@@ -153,6 +154,17 @@ export default function App() {
                   bookings={roomBookings}
                   candidateStart={candidateStart}
                   candidateEnd={candidateEnd}
+                />
+
+                <FreeSlots
+                  room={selectedRoom}
+                  bookings={roomBookings}
+                  currentTime={currentTime}
+                  onPick={(start, end) => {
+                    setStartLabel(start);
+                    setEndLabel(end);
+                    setChecked(false);
+                  }}
                 />
 
                 <ResultBanner result={result} />

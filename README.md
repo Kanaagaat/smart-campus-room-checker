@@ -10,6 +10,7 @@ All rooms and bookings are fictional. There is no login, backend, database or li
 - A blocked room stays in the list but is never reported as available (F3).
 - Empty state when no room matches (F4).
 - Changing the selected room recalculates a shown result (F5).
+- Free slots today: the free intervals of the selected room after the current time; a button fills the form with the slot start and at most 120 minutes. Suggestions only, the checker still decides.
 - Explain availability (E1-E5): a short explanation under the result, labelled "not a confirmed decision". The checker decides; the explanation never changes the status; input and output are validated; a timeout (3 s), error, missing key or invalid output shows a deterministic fallback.
 - Availability rules AC1-AC6: valid time and start after the current time, at most 120 minutes, blocked room rejected, overlaps rejected but touching endpoints allowed, booking data never changed, clear feedback on desktop and mobile.
 
@@ -39,10 +40,11 @@ Test files:
 - `src/lib/availability.test.ts` - 30 tests for the booking rules (AC1-AC5, including 120 vs 121 minutes and touching vs overlapping intervals) and for the typed rule failures (findViolations, toCheckResult).
 - `src/lib/roomFilters.test.ts` - 7 tests for the room filters (F1 exact vs insufficient capacity, F2 all equipment, F3, F4 empty result, no mutation).
 - `src/lib/explain.test.ts` - 47 tests for the explanation feature (prompt, input and output validation, reason codes, fallback, timeout with fake timers).
-- `src/App.test.tsx` - 11 UI integration tests in jsdom with Testing Library (F1-F5, fixtures never mutated, confirmed status unchanged after Explain, room switch while waiting, selection follows the shown room).
+- `src/lib/freeSlots.test.ts` - 10 tests for the free slots (examples, blocked room, short gaps, no mutation, and a consistency check that every suggested request is Available by `checkAvailability`).
+- `src/App.test.tsx` - 14 UI integration tests (3 for the free slots) in jsdom with Testing Library (F1-F5, fixtures never mutated, confirmed status unchanged after Explain, room switch while waiting, selection follows the shown room).
 - `src/lib/contract.test.ts` - 13 tests that run the shared test vectors from `src/lib/contract.vectors.ts` (the same cases used for the low-code comparison in Practice 12).
 
-Total: 108 tests.
+Total: 121 tests.
 
 The `ci` GitHub Actions workflow runs `npm ci`, the tests, typecheck, lint and build on every pull request into `main`.
 
@@ -60,12 +62,14 @@ src/
   lib/time.ts               MINUTES_PER_DAY, minutesToLabel, labelToMinutes
   lib/availability.ts       findViolations, toCheckResult, checkAvailability (AC1-AC4), isValidInterval, getRoomBookings
   lib/roomFilters.ts        filterRooms (F1, F2), EQUIPMENT_OPTIONS
+  lib/freeSlots.ts          findFreeSlots, suggestedRequest (free intervals, display only)
   lib/explain.ts            prompt, validation, mock adapter, timeout, fallback (E1-E5)
   components/RoomFilters.tsx   attendees input and equipment checkboxes
   components/RoomList.tsx      room cards or the empty state (F4)
   components/RoomCard.tsx      one room
   components/BookingForm.tsx   start/end time (TimeField), current time, buttons
   components/Timeline.tsx      bookings of the selected room
+  components/FreeSlots.tsx     free slots today with Use buttons that fill the form
   components/ResultBanner.tsx  Available / Unavailable and reasons (the confirmed status)
   components/ExplainPanel.tsx  Explain availability button and the labelled generated text
   App.tsx                   state and wiring; the result is derived from state

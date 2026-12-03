@@ -166,3 +166,40 @@ describe("App - selection follows the shown room (RR-01)", () => {
     expect(selectedName()).toBe("Study Room C");
   });
 });
+
+describe("App - free slots (Issue #6)", () => {
+  it("Study Room C at 09:00 lists three free slots; Use 11:00–13:00 fills the form and Check gives Available", () => {
+    render(<App />);
+    fireEvent.click(roomHeading("Study Room C"));
+
+    expect(screen.getByText("09:15–10:00")).toBeTruthy();
+    expect(screen.getByText("11:00–15:00")).toBeTruthy();
+    expect(screen.getByText("16:00–23:59")).toBeTruthy();
+
+    fireEvent.click(screen.getByRole("button", { name: "Use 11:00–13:00" }));
+    expect((startInput() as HTMLInputElement).value).toBe("11:00");
+    expect((screen.getByLabelText("End time") as HTMLInputElement).value).toBe("13:00");
+
+    fireEvent.click(checkButton());
+    expect(screen.getByText("Available")).toBeTruthy();
+  });
+
+  it("a blocked room shows no slots and the result is still decided by the checker", () => {
+    render(<App />);
+    fireEvent.click(roomHeading("Computer Lab"));
+    expect(screen.getByText("No free slots: this room is blocked.")).toBeTruthy();
+    expect(screen.queryByRole("button", { name: /^Use / })).toBeNull();
+
+    fireEvent.click(checkButton());
+    expect(screen.getByText("Unavailable")).toBeTruthy();
+  });
+
+  it("picking a slot does not change booking data", () => {
+    const before = structuredClone(bookings);
+    render(<App />);
+    fireEvent.click(roomHeading("Study Room C"));
+    fireEvent.click(screen.getByRole("button", { name: "Use 16:00–18:00" }));
+    fireEvent.click(checkButton());
+    expect(bookings).toEqual(before);
+  });
+});
