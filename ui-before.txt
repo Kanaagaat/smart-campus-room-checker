@@ -1,0 +1,6 @@
+before	Study Room C	12:00-12:00 (0 min)	Unavailable	Start time must be before end time.
+before	Study Room C	12:00-14:00 (120 min)	Available	-
+before	Study Room C	12:00-14:01 (121 min)	Unavailable	Booking duration is 121 min — maximum allowed is 120 min.
+before	Study Room C	22:30-23:59 (89 min (late evening))	Available	-
+before	Study Room C	21:00-23:59 (179 min (latest end 23:00))	Unavailable	Booking duration is 179 min — maximum allowed is 120 min.
+pageerrors: none
