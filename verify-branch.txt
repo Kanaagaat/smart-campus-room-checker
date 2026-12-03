@@ -1,0 +1,11 @@
+== F1: hint suggests an end that still overlaps ==
+14:30-16:31 {"decision":"unavailable","reasons":["Booking duration is 121 min — maximum allowed is 120 min. Shorten it by 1 min: choose an end time of 16:30 or earlier.","Overlaps existing booking(s): 15:00–16:00 (Book Club)."]}
+14:30-16:30 (follow the hint) {"decision":"unavailable","reasons":["Overlaps existing booking(s): 15:00–16:00 (Book Club)."]}
+== F2: capped hint (direct call only) ==
+23:00-26:40 {"decision":"unavailable","reasons":["End time cannot exceed 24:00 (1440 min).","Booking duration is 220 min — maximum allowed is 120 min. Shorten it by 100 min: choose an end time of 24:00 or earlier."]}
+== F3: negative start (direct call only) ==
+-200..-50 {"decision":"unavailable","reasons":["Start time must be at or after 00:00.","Start time must be after the current time (09:00).","Booking duration is 150 min — maximum allowed is 120 min. Shorten it by 30 min: choose an end time of -2:-20 or earlier."]}
+== S/E2 claim: reason codes used by explain ==
+["duration_exceeded"]
+== P: 200000 calls of findViolations(12:00-14:01) ==
+ms=33.5 violations=200000

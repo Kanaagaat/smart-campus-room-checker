@@ -1,0 +1,1 @@
+390px: reason lines=3 height=60px font=14px horizontalOverflow=0px text="Booking duration is 121 min — maximum allowed is 120 min. Shorten it by 1 min: choose an end time of 14:00 or earlier."

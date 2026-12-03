@@ -1,0 +1,13 @@
+Mutation testing after the review fixes (commit 2299516; each applied alone, then reverted)
+M1' drop the valid-interval guard => ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 2 failed | 111 passed (113)
+M2 latest end off by one => ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 3 failed | 110 passed (113)
+M3 over-limit minutes off by one => ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 3 failed | 110 passed (113)
+M4 drop the hint => ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 3 failed | 110 passed (113)
+M5 rule > becomes >= => ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 4 failed | 109 passed (113)
+M6 hint from end instead of start => ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ Tests 3 failed | 110 passed (113)

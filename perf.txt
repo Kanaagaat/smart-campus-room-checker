@@ -1,0 +1,8 @@
+== main (37a4a4d) perf, 3 runs ==
+ms=25.3 violations=200000
+ms=25.1 violations=200000
+ms=24.2 violations=200000
+== branch (d51c573) perf, 3 runs ==
+ms=32.4 violations=200000
+ms=32.5 violations=200000
+ms=32.7 violations=200000
