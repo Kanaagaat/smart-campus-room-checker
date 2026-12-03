@@ -65,16 +65,15 @@ export function findViolations(
   if (start < end) {
     const duration = end - start;
     if (duration > MAX_DURATION) {
-      // Issue #1: keep the rule sentence and add an actionable hint
-      // (how much to shorten and the latest end time that would pass AC2).
-      const over = duration - MAX_DURATION;
-      const latestEnd = Math.min(start + MAX_DURATION, MINUTES_PER_DAY);
-      violations.push({
-        code: "duration_exceeded",
-        message:
-          `Booking duration is ${duration} min — maximum allowed is ${MAX_DURATION} min. ` +
-          `Shorten it by ${over} min: choose an end time of ${minutesToLabel(latestEnd)} or earlier.`,
-      });
+      // Issue #1: keep the rule sentence and add an actionable hint (how much to shorten and the
+      // latest end time that passes AC2). The hint is only added for an interval inside 00:00-24:00:
+      // outside it the invalid_time reason already explains the problem, and a suggested end such
+      // as "24:00" or "-2:-20" would not be a usable time (review on PR #4).
+      const rule = `Booking duration is ${duration} min — maximum allowed is ${MAX_DURATION} min.`;
+      const hint = isValidInterval(start, end)
+        ? ` Shorten it by ${duration - MAX_DURATION} min: choose an end time of ${minutesToLabel(start + MAX_DURATION)} or earlier.`
+        : "";
+      violations.push({ code: "duration_exceeded", message: rule + hint });
     }
   }
 

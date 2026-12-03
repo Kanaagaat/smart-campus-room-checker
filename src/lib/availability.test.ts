@@ -147,9 +147,25 @@ describe("checkAvailability - reasons and fixture integrity", () => {
   it("Issue #1: the duration hint gives the over-limit minutes and the latest allowed end (21:00-23:59)", () => {
     const r = checkAvailability(1260, 1439, NOW, STUDY_ROOM_C, fresh());
     expect(r.decision).toBe("unavailable");
-    expect(r.reasons).toEqual([
-      "Booking duration is 179 min — maximum allowed is 120 min. Shorten it by 59 min: choose an end time of 23:00 or earlier.",
-    ]);
+    expect(r.reasons).toHaveLength(1);
+    // Only the calculated parts are locked here; the exact wording is locked by the 121-minute test.
+    expect(r.reasons[0]).toMatch(/^Booking duration is 179 min — maximum allowed is 120 min\./);
+    expect(r.reasons[0]).toContain("59 min");
+    expect(r.reasons[0]).toContain("23:00");
+  });
+
+  it("Issue #1 review: an interval past 24:00 keeps the rule sentence but gets no hint (22:00-24:01, direct call)", () => {
+    const r = checkAvailability(1320, 1441, NOW, STUDY_ROOM_C, fresh());
+    expect(r).toEqual({
+      decision: "unavailable",
+      reasons: ["End time cannot exceed 24:00 (1440 min).", "Booking duration is 121 min — maximum allowed is 120 min."],
+    });
+  });
+
+  it("Issue #1 review: a negative start gets no garbled hint time (direct call)", () => {
+    const r = checkAvailability(-200, -50, NOW, STUDY_ROOM_C, fresh());
+    expect(r.reasons).toContain("Booking duration is 150 min — maximum allowed is 120 min.");
+    expect(r.reasons.join(" ")).not.toMatch(/Shorten|-\d+:/);
   });
 
   it("Issue #1: the suggested end time passes AC2 (12:00-14:00 is available)", () => {

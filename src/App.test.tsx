@@ -166,3 +166,20 @@ describe("App - selection follows the shown room (RR-01)", () => {
     expect(selectedName()).toBe("Study Room C");
   });
 });
+
+describe("App - duration feedback (Issue #1)", () => {
+  it("12:00-14:01 in Study Room C shows the rule sentence and the 14:00 hint in the result banner", () => {
+    render(<App />);
+    fireEvent.click(roomHeading("Study Room C"));
+    fireEvent.change(startInput(), { target: { value: "12:00" } });
+    fireEvent.change(screen.getByLabelText("End time"), { target: { value: "14:01" } });
+    fireEvent.click(checkButton());
+
+    expect(screen.getByText("Unavailable")).toBeTruthy();
+    expect(
+      screen.getByText(
+        "Booking duration is 121 min — maximum allowed is 120 min. Shorten it by 1 min: choose an end time of 14:00 or earlier."
+      )
+    ).toBeTruthy();
+  });
+});
