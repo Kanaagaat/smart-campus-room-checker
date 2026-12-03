@@ -9,6 +9,7 @@ import RoomFilters from "./components/RoomFilters";
 import RoomList from "./components/RoomList";
 import BookingForm from "./components/BookingForm";
 import Timeline from "./components/Timeline";
+import FreeSlots from "./components/FreeSlots";
 import ResultBanner from "./components/ResultBanner";
 import ExplainPanel from "./components/ExplainPanel";
 import { primaryReasonCode, type ExplainInput } from "./lib/explain";
@@ -158,6 +159,18 @@ export default function App() {
                 <ResultBanner result={result} />
 
                 <ExplainPanel input={explainInput} />
+
+                {/* Below the result on purpose: the banner must stay visible right after Check (review on PR #7). */}
+                <FreeSlots
+                  room={selectedRoom}
+                  bookings={roomBookings}
+                  currentTime={currentTime}
+                  onPick={(start, end) => {
+                    setStartLabel(start);
+                    setEndLabel(end);
+                    setChecked(false);
+                  }}
+                />
 
                 <div className="rounded-xl border border-slate-200 bg-white p-4 text-sm text-slate-600 shadow-sm">
                   <p>
